@@ -78,3 +78,16 @@ UPX сжимает сам исполняемый файл, поэтому пла
 Для сборки без сети заранее сохраните зависимости Cargo и [архив UPX](https://github.com/upx/upx/releases/tag/v5.3.1)
 для сборочного компьютера в `target/release-tools/` под исходным именем.
 Затем запустите `CARGO_NET_OFFLINE=true ./build.sh`.
+
+## Станции на Android
+
+Для Яндекс Станции 1 на Android предназначен `jarvis-plugin-android-arm64.zip`. Нужна сборка ядра YaJarvis с поддержкой `android-arm64` из [YaJarvis #138](https://github.com/newfpv/YaJarvis/pull/138).
+
+Для локальной сборки укажите Android NDK r25 или новее в `ANDROID_NDK_HOME` и используйте Linux-архив из того же коммита:
+
+```sh
+./build-release.sh
+./scripts/android.sh dist/jarvis-plugin-arm64.zip
+```
+
+При выпуске новой версии workflow публикует готовые ZIP с общим `SHA256SUMS`. Если Android-сборка завершится ошибкой, Linux-архив выйдет со своей контрольной суммой.
