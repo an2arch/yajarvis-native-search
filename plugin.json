@@ -2,7 +2,7 @@
   "id": "native-search",
   "name": "Умный веб-поиск",
   "kind": "rust",
-  "version": "1.7.14",
+  "version": "1.7.15",
   "main": "plugin",
   "api": 1,
   "arch": "arm64",
